@@ -2,14 +2,61 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
 import '../models/session_entry.dart';
+import '../services/csv_export_service.dart';
 
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
 
+  void _exportData(BuildContext context) async {
+    final box = Hive.box<SessionEntry>('sessions');
+
+    if (box.isEmpty) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('No data to export')));
+      return;
+    }
+
+    try {
+      // Show loading indicator
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => const Center(child: CircularProgressIndicator()),
+      );
+
+      final entries = box.values.toList();
+      await CsvExportService.exportToCSV(entries);
+
+      if (context.mounted) {
+        Navigator.pop(context); // Close loading dialog
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Data exported successfully')),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        Navigator.pop(context); // Close loading dialog
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Export failed: $e')));
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Session History')),
+      appBar: AppBar(
+        title: const Text('Session History'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.share),
+            tooltip: 'Export as CSV',
+            onPressed: () => _exportData(context),
+          ),
+        ],
+      ),
       body: ValueListenableBuilder(
         valueListenable: Hive.box<SessionEntry>('sessions').listenable(),
         builder: (context, Box<SessionEntry> box, _) {
