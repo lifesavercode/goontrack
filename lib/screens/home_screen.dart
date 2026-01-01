@@ -48,7 +48,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Session Tracker'),
+        title: const Text('Goon Tracker'),
         centerTitle: true,
         actions: [
           IconButton(
@@ -71,7 +71,7 @@ class HomeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 32),
               const Text(
-                'Track Your Sessions',
+                'Track Your Goon',
                 style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),

@@ -189,6 +189,7 @@ class _FormScreenState extends State<FormScreen> {
           children: [
             ExpansionTile(
               title: Text("Date and Place"),
+              initiallyExpanded: true,
               children: [
                 ListTile(
                   title: const Text('Date'),
