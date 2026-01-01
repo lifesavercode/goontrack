@@ -14,6 +14,7 @@ class _FormScreenState extends State<FormScreen> {
   final _formKey = GlobalKey<FormState>();
 
   DateTime _selectedDate = DateTime.now();
+  TimeOfDay _softStartTime = TimeOfDay.now();
   TimeOfDay _startTime = TimeOfDay.now();
   TimeOfDay _endTime = TimeOfDay.now();
 
@@ -31,6 +32,7 @@ class _FormScreenState extends State<FormScreen> {
   String _drugs = 'None';
 
   final TextEditingController _ssriController = TextEditingController();
+  final TextEditingController _stimulantsController = TextEditingController();
   final TextEditingController _notesController = TextEditingController();
 
   final List<String> _triggerTypes = [
@@ -146,6 +148,7 @@ class _FormScreenState extends State<FormScreen> {
       final entry = SessionEntry(
         date: _selectedDate,
         startTime: _startTime.format(context),
+        softStartTime: _softStartTime.format(context),
         endTime: _endTime.format(context),
         triggerType: _triggerType,
         mentalState: _mentalState,
@@ -156,10 +159,11 @@ class _FormScreenState extends State<FormScreen> {
         motivationAfter: _motivationAfter,
         regret: _regret,
         toolsUsed: _toolsUsed,
+        stimulantsUsed: _stimulantsController.text,
         location: _location,
         hydrationLevel: _hydrationLevel,
         drugs: _drugs,
-        ssriUsage: _ssriController.text,
+        ssri: _ssriController.text,
         notes: _notesController.text,
       );
 
@@ -183,50 +187,136 @@ class _FormScreenState extends State<FormScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16.0),
           children: [
-            ListTile(
-              title: const Text('Date'),
-              subtitle: Text(DateFormat('MMM dd, yyyy').format(_selectedDate)),
-              trailing: const Icon(Icons.calendar_today),
-              onTap: () => _selectDate(context),
+            ExpansionTile(
+              title: Text("Date and Place"),
+              children: [
+                ListTile(
+                  title: const Text('Date'),
+                  subtitle: Text(
+                    DateFormat('MMM dd, yyyy').format(_selectedDate),
+                  ),
+                  trailing: const Icon(Icons.calendar_today),
+                  onTap: () => _selectDate(context),
+                ),
+                const Divider(),
+
+                ListTile(
+                  title: const Text('Soft Start Time'),
+                  subtitle: Text(_softStartTime.format(context)),
+                  trailing: const Icon(Icons.access_time),
+                  onTap: () => _selectTime(context, true),
+                ),
+
+                ListTile(
+                  title: const Text('Start Time'),
+                  subtitle: Text(_startTime.format(context)),
+                  trailing: const Icon(Icons.access_time),
+                  onTap: () => _selectTime(context, true),
+                ),
+
+                ListTile(
+                  title: const Text('End Time'),
+                  subtitle: Text(_endTime.format(context)),
+                  trailing: const Icon(Icons.access_time),
+                  onTap: () => _selectTime(context, false),
+                ),
+                _buildDropdown('Location', _location, _locations, (val) {
+                  setState(() => _location = val!);
+                }),
+                _buildDropdown('Duration (Roughly)', _duration, _durations, (
+                  val,
+                ) {
+                  setState(() => _duration = val!);
+                }),
+              ],
             ),
-            const Divider(),
 
-            ListTile(
-              title: const Text('Start Time'),
-              subtitle: Text(_startTime.format(context)),
-              trailing: const Icon(Icons.access_time),
-              onTap: () => _selectTime(context, true),
+            ExpansionTile(
+              title: Text("Pre Goon Mental State"),
+              children: [
+                _buildDropdown('Mental State', _mentalState, _mentalStates, (
+                  val,
+                ) {
+                  setState(() => _mentalState = val!);
+                }),
+                _buildDropdown('Trigger Type', _triggerType, _triggerTypes, (
+                  val,
+                ) {
+                  setState(() => _triggerType = val!);
+                }),
+                _buildDropdown('Drugs', _drugs, _drugsList, (val) {
+                  setState(() => _drugs = val!);
+                }),
+                _buildDropdown(
+                  'Hydration Level',
+                  _hydrationLevel,
+                  _hydrationLevels,
+                  (val) {
+                    setState(() => _hydrationLevel = val!);
+                  },
+                ),
+
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: TextFormField(
+                    controller: _ssriController,
+                    decoration: const InputDecoration(
+                      labelText: 'SSRI (Amount)',
+                      border: OutlineInputBorder(),
+                    ),
+                    keyboardType: TextInputType.number,
+                  ),
+                ),
+              ],
             ),
 
-            ListTile(
-              title: const Text('End Time'),
-              subtitle: Text(_endTime.format(context)),
-              trailing: const Icon(Icons.access_time),
-              onTap: () => _selectTime(context, false),
+            ExpansionTile(
+              title: Text("Goon Process"),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
+                  child: TextFormField(
+                    controller: _stimulantsController,
+                    decoration: const InputDecoration(
+                      labelText: 'Stimulants',
+                      border: OutlineInputBorder(),
+                    ),
+                    keyboardType: TextInputType.number,
+                  ),
+                ),
+                _buildDropdown('Tools Used', _toolsUsed, _tools, (val) {
+                  setState(() => _toolsUsed = val!);
+                }),
+              ],
             ),
-            const Divider(),
 
-            _buildDropdown('Trigger Type', _triggerType, _triggerTypes, (val) {
-              setState(() => _triggerType = val!);
-            }),
-
-            _buildDropdown('Mental State', _mentalState, _mentalStates, (val) {
-              setState(() => _mentalState = val!);
-            }),
-
-            _buildDropdown('Mood', _mood, _moods, (val) {
-              setState(() => _mood = val!);
-            }),
-
-            _buildDropdown('Duration', _duration, _durations, (val) {
-              setState(() => _duration = val!);
-            }),
-
-            _buildDropdown('Satisfaction', _satisfaction, _satisfactionLevels, (
-              val,
-            ) {
-              setState(() => _satisfaction = val!);
-            }),
+            ExpansionTile(
+              title: Text("Post Goon State"),
+              children: [
+                _buildDropdown('Mood', _mood, _moods, (val) {
+                  setState(() => _mood = val!);
+                }),
+                _buildDropdown(
+                  'Satisfaction',
+                  _satisfaction,
+                  _satisfactionLevels,
+                  (val) {
+                    setState(() => _satisfaction = val!);
+                  },
+                ),
+                _buildDropdown(
+                  'Motivation After',
+                  _motivationAfter,
+                  _motivationLevels,
+                  (val) {
+                    setState(() => _motivationAfter = val!);
+                  },
+                ),
+                _buildDropdown('Regret', _regret, _regretLevels, (val) {
+                  setState(() => _regret = val!);
+                }),
+              ],
+            ),
 
             SwitchListTile(
               title: const Text('Climaxed'),
@@ -234,52 +324,6 @@ class _FormScreenState extends State<FormScreen> {
               onChanged: (val) {
                 setState(() => _climaxed = val);
               },
-            ),
-
-            _buildDropdown(
-              'Motivation After',
-              _motivationAfter,
-              _motivationLevels,
-              (val) {
-                setState(() => _motivationAfter = val!);
-              },
-            ),
-
-            _buildDropdown('Regret', _regret, _regretLevels, (val) {
-              setState(() => _regret = val!);
-            }),
-
-            _buildDropdown('Tools Used', _toolsUsed, _tools, (val) {
-              setState(() => _toolsUsed = val!);
-            }),
-
-            _buildDropdown('Location', _location, _locations, (val) {
-              setState(() => _location = val!);
-            }),
-
-            _buildDropdown(
-              'Hydration Level',
-              _hydrationLevel,
-              _hydrationLevels,
-              (val) {
-                setState(() => _hydrationLevel = val!);
-              },
-            ),
-
-            _buildDropdown('Drugs', _drugs, _drugsList, (val) {
-              setState(() => _drugs = val!);
-            }),
-
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0),
-              child: TextFormField(
-                controller: _ssriController,
-                decoration: const InputDecoration(
-                  labelText: 'SSRI Usage (mg)',
-                  border: OutlineInputBorder(),
-                ),
-                keyboardType: TextInputType.number,
-              ),
             ),
 
             Padding(
@@ -336,6 +380,7 @@ class _FormScreenState extends State<FormScreen> {
   void dispose() {
     _ssriController.dispose();
     _notesController.dispose();
+    _stimulantsController.dispose();
     super.dispose();
   }
 }

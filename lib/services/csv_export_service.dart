@@ -53,7 +53,7 @@ class CsvExportService {
         entry.location,
         entry.hydrationLevel,
         entry.drugs,
-        entry.ssriUsage,
+        entry.ssri,
         entry.notes,
       ]);
     }

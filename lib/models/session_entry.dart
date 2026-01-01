@@ -8,55 +8,62 @@ class SessionEntry extends HiveObject {
   DateTime date;
 
   @HiveField(1)
-  String startTime;
+  String softStartTime;
 
   @HiveField(2)
-  String endTime;
+  String startTime;
 
   @HiveField(3)
-  String triggerType;
+  String endTime;
 
   @HiveField(4)
-  String mentalState;
+  String triggerType;
 
   @HiveField(5)
-  String mood;
+  String mentalState;
 
   @HiveField(6)
-  String duration;
+  String mood;
 
   @HiveField(7)
-  String satisfaction;
+  String duration;
 
   @HiveField(8)
-  bool climaxed;
+  String satisfaction;
 
   @HiveField(9)
-  String motivationAfter;
+  bool climaxed;
 
   @HiveField(10)
-  String regret;
+  String motivationAfter;
 
   @HiveField(11)
-  String toolsUsed;
+  String regret;
 
   @HiveField(12)
-  String location;
+  String toolsUsed;
 
   @HiveField(13)
-  String hydrationLevel;
+  String stimulantsUsed;
 
   @HiveField(14)
-  String drugs;
+  String location;
 
   @HiveField(15)
-  String ssriUsage;
+  String hydrationLevel;
 
   @HiveField(16)
+  String drugs;
+
+  @HiveField(17)
+  String ssri;
+
+  @HiveField(18)
   String notes;
 
   SessionEntry({
     required this.date,
+    required this.softStartTime,
     required this.startTime,
     required this.endTime,
     required this.triggerType,
@@ -68,10 +75,11 @@ class SessionEntry extends HiveObject {
     required this.motivationAfter,
     required this.regret,
     required this.toolsUsed,
+    required this.stimulantsUsed,
     required this.location,
     required this.hydrationLevel,
     required this.drugs,
-    required this.ssriUsage,
+    required this.ssri,
     required this.notes,
   });
 }

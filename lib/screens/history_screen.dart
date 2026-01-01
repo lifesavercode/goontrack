@@ -99,6 +99,13 @@ class HistoryScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          _buildDetailRow(
+                            'Soft Start Time',
+                            entry.softStartTime,
+                          ),
+                          _buildDetailRow('Start Time', entry.startTime),
+                          _buildDetailRow('Start Time', entry.endTime),
+                          _buildDetailRow('Location', entry.location),
                           _buildDetailRow('Trigger', entry.triggerType),
                           _buildDetailRow('Mental State', entry.mentalState),
                           _buildDetailRow('Mood', entry.mood),
@@ -113,11 +120,10 @@ class HistoryScreen extends StatelessWidget {
                           ),
                           _buildDetailRow('Regret', entry.regret),
                           _buildDetailRow('Tools Used', entry.toolsUsed),
-                          _buildDetailRow('Location', entry.location),
                           _buildDetailRow('Hydration', entry.hydrationLevel),
                           _buildDetailRow('Drugs', entry.drugs),
-                          if (entry.ssriUsage.isNotEmpty)
-                            _buildDetailRow('SSRI', '${entry.ssriUsage} mg'),
+                          if (entry.ssri.isNotEmpty)
+                            _buildDetailRow('SSRI', entry.ssri),
                           if (entry.notes.isNotEmpty)
                             Padding(
                               padding: const EdgeInsets.only(top: 8.0),

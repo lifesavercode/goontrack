@@ -18,62 +18,68 @@ class SessionEntryAdapter extends TypeAdapter<SessionEntry> {
     };
     return SessionEntry(
       date: fields[0] as DateTime,
-      startTime: fields[1] as String,
-      endTime: fields[2] as String,
-      triggerType: fields[3] as String,
-      mentalState: fields[4] as String,
-      mood: fields[5] as String,
-      duration: fields[6] as String,
-      satisfaction: fields[7] as String,
-      climaxed: fields[8] as bool,
-      motivationAfter: fields[9] as String,
-      regret: fields[10] as String,
-      toolsUsed: fields[11] as String,
-      location: fields[12] as String,
-      hydrationLevel: fields[13] as String,
-      drugs: fields[14] as String,
-      ssriUsage: fields[15] as String,
-      notes: fields[16] as String,
+      softStartTime: fields[1] as String,
+      startTime: fields[2] as String,
+      endTime: fields[3] as String,
+      triggerType: fields[4] as String,
+      mentalState: fields[5] as String,
+      mood: fields[6] as String,
+      duration: fields[7] as String,
+      satisfaction: fields[8] as String,
+      climaxed: fields[9] as bool,
+      motivationAfter: fields[10] as String,
+      regret: fields[11] as String,
+      toolsUsed: fields[12] as String,
+      stimulantsUsed: fields[13] as String,
+      location: fields[14] as String,
+      hydrationLevel: fields[15] as String,
+      drugs: fields[16] as String,
+      ssri: fields[17] as String,
+      notes: fields[18] as String,
     );
   }
 
   @override
   void write(BinaryWriter writer, SessionEntry obj) {
     writer
-      ..writeByte(17)
+      ..writeByte(19)
       ..writeByte(0)
       ..write(obj.date)
       ..writeByte(1)
-      ..write(obj.startTime)
+      ..write(obj.softStartTime)
       ..writeByte(2)
-      ..write(obj.endTime)
+      ..write(obj.startTime)
       ..writeByte(3)
-      ..write(obj.triggerType)
+      ..write(obj.endTime)
       ..writeByte(4)
-      ..write(obj.mentalState)
+      ..write(obj.triggerType)
       ..writeByte(5)
-      ..write(obj.mood)
+      ..write(obj.mentalState)
       ..writeByte(6)
-      ..write(obj.duration)
+      ..write(obj.mood)
       ..writeByte(7)
-      ..write(obj.satisfaction)
+      ..write(obj.duration)
       ..writeByte(8)
-      ..write(obj.climaxed)
+      ..write(obj.satisfaction)
       ..writeByte(9)
-      ..write(obj.motivationAfter)
+      ..write(obj.climaxed)
       ..writeByte(10)
-      ..write(obj.regret)
+      ..write(obj.motivationAfter)
       ..writeByte(11)
-      ..write(obj.toolsUsed)
+      ..write(obj.regret)
       ..writeByte(12)
-      ..write(obj.location)
+      ..write(obj.toolsUsed)
       ..writeByte(13)
-      ..write(obj.hydrationLevel)
+      ..write(obj.stimulantsUsed)
       ..writeByte(14)
-      ..write(obj.drugs)
+      ..write(obj.location)
       ..writeByte(15)
-      ..write(obj.ssriUsage)
+      ..write(obj.hydrationLevel)
       ..writeByte(16)
+      ..write(obj.drugs)
+      ..writeByte(17)
+      ..write(obj.ssri)
+      ..writeByte(18)
       ..write(obj.notes);
   }
 
